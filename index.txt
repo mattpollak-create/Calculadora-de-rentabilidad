@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Rentabilidad Minera</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1b1b1b;
+      color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2c2c2c;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 3px solid #d4af37;
+    }
+    header h1 {
+      margin: 0;
+      color: #d4af37;
+    }
+    main {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #2c2c2c;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #d4af37;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #1b1b1b;
+    }
+    button:hover {
+      background: #b8962e;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #1b1b1b;
+      border: 1px solid #d4af37;
+      border-radius: 5px;
+    }
+    .error {
+      color: #ff4d4d;
+      font-weight: bold;
+    }
+    @media (max-width: 600px) {
+      main {
+        margin: 20px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💰 Calculadora de Rentabilidad Minera</h1>
+  </header>
+  <main>
+    <label for="investment">Monto de inversión (USD):</label>
+    <input type="number" id="investment" placeholder="Ej: 30000" min="25000">
+    <button onclick="calculate()">Calcular</button>
+    <div id="output" class="result"></div>
+  </main>
+
+  <script>
+    function calculate() {
+      const investment = parseFloat(document.getElementById("investment").value);
+      const output = document.getElementById("output");
+      output.innerHTML = "";
+
+      if (isNaN(investment) || investment < 25000) {
+        output.innerHTML = "<p class='error'>❌ El monto mínimo de inversión es 25,000 USD.</p>";
+        return;
+      }
+
+      let rate = 0;
+      if (investment >= 25000 && investment < 50000) {
+        rate = 0.25;
+      } else if (investment >= 50000 && investment < 100000) {
+        rate = 0.40;
+      } else if (investment >= 100000) {
+        rate = 0.55;
+      }
+
+      const months = 18;
+      const years = months / 12;
+      const interest = investment * rate * years;
+      const finalAmount = investment + interest;
+
+      output.innerHTML = `
+        <p><strong>Tasa anual aplicada:</strong> ${(rate * 100).toFixed(0)}%</p>
+        <p><strong>Ganancia total:</strong> ${interest.toLocaleString("en-US", {style:"currency", currency:"USD"})}</p>
+        <p><strong>Monto final al cabo de 18 meses:</strong> ${finalAmount.toLocaleString("en-US", {style:"currency", currency:"USD"})}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
